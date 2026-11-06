@@ -1,1 +1,10 @@
-{}
+{
+  "description": "A social storytelling platform for sharing personal experiences, discovering inspiring stories, connecting with others, and managing private conversations.",
+  "robots": {
+    "index": false
+  },
+  "accessibility": {
+    "addBypassLinks": false,
+    "ignoreReducedMotion": false
+  }
+}
