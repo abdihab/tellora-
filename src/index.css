@@ -1541,6 +1541,55 @@
   font-size: 7px;
   margin-top: 4px;
 }
+.settings-account-actions {
+  border-top: 1px solid var(--line);
+  margin-top: 7px;
+  padding-top: 7px;
+}
+.settings-account-actions > button {
+  width: 100%;
+  min-height: 51px;
+  border: 0;
+  border-radius: 9px;
+  background: transparent;
+  color: var(--muted);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 10px;
+  text-align: left;
+}
+.settings-account-actions > button:hover {
+  color: white;
+  background: rgba(255, 255, 255, 0.035);
+}
+.account-action-icon {
+  width: 29px;
+  height: 29px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  display: grid;
+  place-items: center;
+  font-size: 17px;
+}
+.settings-account-actions > button > span:last-child {
+  flex: 1;
+}
+.settings-account-actions strong,
+.settings-account-actions small {
+  display: block;
+}
+.settings-account-actions strong {
+  font-size: 9px;
+}
+.settings-account-actions small {
+  font-size: 7px;
+  color: #6f7280;
+  margin-top: 3px;
+}
+.settings-account-actions .logout-action strong {
+  color: #ed8295;
+}
 .settings-content {
   min-height: 550px;
   border-radius: 16px;
@@ -1846,6 +1895,296 @@
   color: #958cff;
   font-size: 8px;
 }
+.reset-password-panel {
+  border: 1px solid rgba(127, 115, 242, 0.18);
+  background: rgba(103, 93, 220, 0.05);
+  border-radius: 11px;
+  padding: 16px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+.reset-password-panel label:first-child {
+  grid-column: 1 / -1;
+}
+.reset-password-panel label > span,
+.settings-dialog label > span {
+  display: block;
+  color: #999baa;
+  font-size: 8px;
+  font-weight: 700;
+  margin-bottom: 7px;
+}
+.reset-password-panel input,
+.settings-dialog input {
+  width: 100%;
+  height: 39px;
+  border: 1px solid var(--line);
+  background: rgba(5, 7, 12, 0.6);
+  color: white;
+  border-radius: 8px;
+  padding: 0 11px;
+  outline: none;
+  font-size: 9px;
+}
+.reset-password-panel > div {
+  grid-column: 1 / -1;
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 12px;
+  margin-top: 4px;
+}
+.premium-hero {
+  margin-top: 20px;
+  padding: 24px;
+  border: 1px solid rgba(164, 119, 255, 0.22);
+  background:
+    radial-gradient(circle at 100% 0, rgba(151, 99, 237, 0.2), transparent 42%),
+    linear-gradient(135deg, rgba(92, 87, 199, 0.12), rgba(255, 255, 255, 0.015));
+  border-radius: 14px;
+  display: flex;
+  gap: 17px;
+}
+.premium-symbol {
+  width: 48px;
+  height: 48px;
+  flex: 0 0 auto;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(145deg, #a170ef, #5e6be2);
+  box-shadow: 0 10px 30px rgba(132, 92, 231, 0.3);
+}
+.premium-hero h3 {
+  font: 400 24px/1.1 var(--serif);
+  max-width: 420px;
+}
+.premium-hero p {
+  color: var(--muted);
+  font-size: 9px;
+  line-height: 1.6;
+  max-width: 480px;
+  margin-top: 8px;
+}
+.premium-benefits {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin: 18px 0;
+}
+.premium-benefits > div {
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 13px;
+  display: flex;
+  gap: 10px;
+}
+.premium-benefits > div > span {
+  width: 22px;
+  height: 22px;
+  flex: 0 0 auto;
+  border-radius: 50%;
+  color: #a89fff;
+  background: rgba(127, 115, 235, 0.12);
+  display: grid;
+  place-items: center;
+}
+.premium-benefits strong,
+.premium-benefits small {
+  display: block;
+}
+.premium-benefits strong {
+  font-size: 9px;
+}
+.premium-benefits small {
+  color: var(--muted);
+  font-size: 7px;
+  line-height: 1.5;
+  margin-top: 4px;
+}
+.premium-plan {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 17px 19px;
+  background: rgba(255, 255, 255, 0.025);
+  border: 1px solid var(--line);
+  border-radius: 11px;
+}
+.premium-plan span > small,
+.premium-plan span > strong {
+  display: block;
+}
+.premium-plan span > small {
+  color: #8e84f4;
+  font-size: 7px;
+  letter-spacing: 1.4px;
+  font-weight: 800;
+}
+.premium-plan span > strong {
+  font: 400 23px var(--serif);
+  margin-top: 3px;
+}
+.premium-plan i {
+  color: var(--muted);
+  font: 400 9px var(--sans);
+}
+.support-search {
+  height: 45px;
+  border: 1px solid var(--line);
+  background: rgba(255, 255, 255, 0.025);
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 0 13px;
+  color: #8f86f6;
+  margin: 20px 0 15px;
+}
+.support-search input {
+  flex: 1;
+  background: transparent;
+  border: 0;
+  outline: 0;
+  color: white;
+  font-size: 9px;
+}
+.help-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+.help-grid > button {
+  min-height: 78px;
+  border: 1px solid var(--line);
+  background: rgba(255, 255, 255, 0.018);
+  color: white;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px;
+  text-align: left;
+}
+.help-grid > button:hover {
+  border-color: rgba(129, 116, 243, 0.28);
+  background: rgba(119, 105, 230, 0.05);
+}
+.help-grid > button > span:nth-child(2) {
+  flex: 1;
+}
+.help-grid strong,
+.help-grid small {
+  display: block;
+}
+.help-grid strong {
+  font-size: 9px;
+}
+.help-grid small {
+  color: var(--muted);
+  font-size: 7px;
+  line-height: 1.5;
+  margin-top: 4px;
+}
+.contact-support {
+  margin-top: 18px;
+  padding-top: 18px;
+  border-top: 1px solid var(--line);
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+.contact-support > span {
+  flex: 1;
+}
+.contact-support strong,
+.contact-support small {
+  display: block;
+}
+.contact-support strong {
+  font: 400 17px var(--serif);
+}
+.contact-support small {
+  color: var(--muted);
+  font-size: 8px;
+  margin-top: 4px;
+}
+.settings-dialog-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  background: rgba(4, 5, 9, 0.72);
+  backdrop-filter: blur(8px);
+  display: grid;
+  place-items: center;
+  padding: 18px;
+}
+.settings-dialog {
+  width: min(410px, 100%);
+  border-radius: 17px;
+  padding: 31px;
+  position: relative;
+  text-align: center;
+}
+.dialog-close {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  padding: 7px;
+}
+.dialog-icon {
+  width: 49px;
+  height: 49px;
+  border-radius: 13px;
+  display: grid;
+  place-items: center;
+  margin: 0 auto 16px;
+  color: white;
+  font-size: 25px;
+  background: linear-gradient(145deg, #716fe1, #8e61d6);
+}
+.logout-dialog-icon {
+  background: rgba(232, 101, 126, 0.12);
+  color: #eb7b91;
+}
+.settings-dialog h2 {
+  font: 400 26px var(--serif);
+}
+.settings-dialog > p {
+  color: var(--muted);
+  font-size: 9px;
+  line-height: 1.6;
+  margin: 7px auto 19px;
+  max-width: 330px;
+}
+.settings-dialog label {
+  display: block;
+  text-align: left;
+  margin-top: 12px;
+}
+.dialog-primary {
+  width: 100%;
+  margin-top: 17px;
+}
+.dialog-actions {
+  display: flex;
+  gap: 9px;
+  justify-content: center;
+}
+.logout-button {
+  min-height: 40px;
+  border: 0;
+  border-radius: 9px;
+  padding: 0 17px;
+  background: #d95972;
+  color: white;
+  font-size: 9px;
+  font-weight: 800;
+}
 .danger-zone {
   margin-top: 30px;
   padding: 16px;
@@ -2057,6 +2396,16 @@
   .settings-nav > button > svg {
     display: none;
   }
+  .settings-account-actions {
+    display: flex;
+    border-top: 0;
+    border-left: 1px solid var(--line);
+    margin: 0;
+    padding: 0 0 0 5px;
+  }
+  .settings-account-actions > button {
+    min-width: 125px;
+  }
 }
 
 @media (max-width: 560px) {
@@ -2262,6 +2611,30 @@
   .danger-zone {
     align-items: flex-start;
     flex-direction: column;
+  }
+  .reset-password-panel {
+    grid-template-columns: 1fr;
+  }
+  .reset-password-panel label:first-child,
+  .reset-password-panel > div {
+    grid-column: auto;
+  }
+  .premium-hero {
+    padding: 19px 16px;
+    flex-direction: column;
+  }
+  .premium-benefits,
+  .help-grid {
+    grid-template-columns: 1fr;
+  }
+  .premium-plan,
+  .contact-support {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+  .premium-plan .primary-button,
+  .contact-support .secondary-button {
+    width: 100%;
   }
 }
 

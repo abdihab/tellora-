@@ -909,14 +909,23 @@ function Profile({ onCreate }: { onCreate: () => void }) {
   );
 }
 
-type SettingsSection = "account" | "privacy" | "notifications" | "appearance" | "security";
+type SettingsSection =
+  | "account"
+  | "privacy"
+  | "notifications"
+  | "appearance"
+  | "security"
+  | "premium"
+  | "help";
 
 const settingsSections: { id: SettingsSection; label: string; description: string }[] = [
-  { id: "account", label: "Account", description: "Profile and personal details" },
+  { id: "account", label: "Personal", description: "Profile and personal details" },
   { id: "privacy", label: "Privacy", description: "Visibility and messaging" },
   { id: "notifications", label: "Notifications", description: "Choose what reaches you" },
   { id: "appearance", label: "Appearance", description: "Theme and reading comfort" },
   { id: "security", label: "Security", description: "Password and active sessions" },
+  { id: "premium", label: "Tellora Premium", description: "Verification and benefits" },
+  { id: "help", label: "Help & Support", description: "Answers and assistance" },
 ];
 
 function Toggle({
@@ -944,6 +953,9 @@ function Toggle({
 function Settings() {
   const [section, setSection] = useState<SettingsSection>("account");
   const [saved, setSaved] = useState(false);
+  const [resetPassword, setResetPassword] = useState(false);
+  const [dialog, setDialog] = useState<"add-account" | "logout" | null>(null);
+  const [supportSent, setSupportSent] = useState(false);
   const [preferences, setPreferences] = useState({
     privateProfile: false,
     activityStatus: true,
@@ -994,7 +1006,11 @@ function Settings() {
                         ? "notifications"
                         : item.id === "appearance"
                           ? "spark"
-                          : "settings"
+                          : item.id === "premium"
+                            ? "check"
+                            : item.id === "help"
+                              ? "messages"
+                              : "settings"
                   }
                   size={18}
                 />
@@ -1006,13 +1022,31 @@ function Settings() {
               <Icon name="arrow" size={15} />
             </button>
           ))}
+          <div className="settings-account-actions">
+            <button onClick={() => setDialog("add-account")}>
+              <span className="account-action-icon">+</span>
+              <span>
+                <strong>Add account</strong>
+                <small>Use another Tellora profile</small>
+              </span>
+            </button>
+            <button className="logout-action" onClick={() => setDialog("logout")}>
+              <span className="account-action-icon">
+                <Icon name="arrow" size={15} />
+              </span>
+              <span>
+                <strong>Log out</strong>
+                <small>@mayawrites</small>
+              </span>
+            </button>
+          </div>
         </aside>
 
         <section className="settings-content glass">
           {section === "account" && (
             <>
               <SettingsTitle
-                title="Account information"
+                title="Personal information"
                 description="Update the details people see across Tellora."
               />
               <div className="profile-photo-setting">
@@ -1199,16 +1233,40 @@ function Settings() {
                 title="Security"
                 description="Protect your stories and conversations."
               />
-              <button className="security-action">
+              <button className="security-action" onClick={() => setResetPassword(!resetPassword)}>
                 <span className="security-icon">
                   <Icon name="settings" size={18} />
                 </span>
                 <span>
-                  <strong>Change password</strong>
+                  <strong>Reset password</strong>
                   <small>Last changed 4 months ago</small>
                 </span>
                 <Icon name="arrow" size={17} />
               </button>
+              {resetPassword && (
+                <div className="reset-password-panel">
+                  <label>
+                    <span>Current password</span>
+                    <input type="password" placeholder="Enter current password" />
+                  </label>
+                  <label>
+                    <span>New password</span>
+                    <input type="password" placeholder="At least 8 characters" />
+                  </label>
+                  <label>
+                    <span>Confirm new password</span>
+                    <input type="password" placeholder="Repeat new password" />
+                  </label>
+                  <div>
+                    <button className="back-link" onClick={() => setResetPassword(false)}>
+                      Cancel
+                    </button>
+                    <button className="primary-button" onClick={() => setResetPassword(false)}>
+                      Reset password
+                    </button>
+                  </div>
+                </div>
+              )}
               <button className="security-action">
                 <span className="security-icon">
                   <Icon name="check" size={18} />
@@ -1238,8 +1296,161 @@ function Settings() {
               </div>
             </>
           )}
+
+          {section === "premium" && (
+            <>
+              <SettingsTitle
+                title="Tellora Premium"
+                description="Stand out as an authentic voice and unlock more ways to tell your story."
+              />
+              <div className="premium-hero">
+                <span className="premium-symbol">
+                  <Icon name="check" size={24} />
+                </span>
+                <div>
+                  <span className="eyebrow">PREMIUM VERIFICATION</span>
+                  <h3>Get verified. Tell your story with confidence.</h3>
+                  <p>
+                    A verified badge helps readers know that the stories and conversations come from
+                    the real you.
+                  </p>
+                </div>
+              </div>
+              <div className="premium-benefits">
+                {[
+                  ["Verified profile badge", "Build trust across stories, comments, and messages."],
+                  ["Story insights", "Understand how readers discover and engage with your work."],
+                  [
+                    "Longer stories",
+                    "Share deeper stories with expanded writing and image limits.",
+                  ],
+                  ["Priority support", "Get faster, dedicated help whenever you need it."],
+                ].map(([title, description]) => (
+                  <div key={title}>
+                    <span>
+                      <Icon name="check" size={13} />
+                    </span>
+                    <p>
+                      <strong>{title}</strong>
+                      <small>{description}</small>
+                    </p>
+                  </div>
+                ))}
+              </div>
+              <div className="premium-plan">
+                <span>
+                  <small>MONTHLY PLAN</small>
+                  <strong>
+                    $7.99 <i>/ month</i>
+                  </strong>
+                </span>
+                <button className="primary-button">
+                  <Icon name="spark" size={16} /> Get verified
+                </button>
+              </div>
+            </>
+          )}
+
+          {section === "help" && (
+            <>
+              <SettingsTitle
+                title="Help & Support"
+                description="Find an answer or start a conversation with the Tellora team."
+              />
+              <label className="support-search">
+                <Icon name="search" size={18} />
+                <input placeholder="Search help articles" />
+              </label>
+              <div className="help-grid">
+                {[
+                  ["Writing & publishing", "Drafts, images, hashtags, and story visibility"],
+                  ["Your account", "Profiles, privacy, login, and account access"],
+                  ["Messages & safety", "Conversations, reporting, blocking, and trust"],
+                  ["Premium & billing", "Verification, plans, payments, and receipts"],
+                ].map(([title, description]) => (
+                  <button key={title}>
+                    <span className="security-icon">
+                      <Icon name={title.includes("Messages") ? "messages" : "spark"} size={17} />
+                    </span>
+                    <span>
+                      <strong>{title}</strong>
+                      <small>{description}</small>
+                    </span>
+                    <Icon name="arrow" size={15} />
+                  </button>
+                ))}
+              </div>
+              <div className="contact-support">
+                <span>
+                  <strong>{supportSent ? "Request received" : "Still need help?"}</strong>
+                  <small>
+                    {supportSent
+                      ? "Our support team will reply to your Tellora inbox."
+                      : "Tell us what happened and our support team will get back to you."}
+                  </small>
+                </span>
+                <button className="secondary-button" onClick={() => setSupportSent(true)}>
+                  <Icon name={supportSent ? "check" : "messages"} size={16} />
+                  {supportSent ? "Message sent" : "Contact support"}
+                </button>
+              </div>
+            </>
+          )}
         </section>
       </div>
+
+      {dialog && (
+        <div className="settings-dialog-backdrop" onClick={() => setDialog(null)}>
+          <div
+            className="settings-dialog glass"
+            role="dialog"
+            aria-modal="true"
+            onClick={(event) => event.stopPropagation()}
+          >
+            <button className="dialog-close" onClick={() => setDialog(null)}>
+              <Icon name="close" size={18} />
+            </button>
+            {dialog === "add-account" ? (
+              <>
+                <span className="dialog-icon">+</span>
+                <h2>Add another account</h2>
+                <p>
+                  Sign in to another Tellora account. You can switch profiles without logging out.
+                </p>
+                <label>
+                  <span>Email or username</span>
+                  <input placeholder="you@example.com" />
+                </label>
+                <label>
+                  <span>Password</span>
+                  <input type="password" placeholder="Your password" />
+                </label>
+                <button className="primary-button dialog-primary" onClick={() => setDialog(null)}>
+                  Add account
+                </button>
+              </>
+            ) : (
+              <>
+                <span className="dialog-icon logout-dialog-icon">
+                  <Icon name="arrow" size={22} />
+                </span>
+                <h2>Log out of Tellora?</h2>
+                <p>
+                  You'll need to sign in again to access your stories, messages, and saved drafts.
+                </p>
+                <div className="dialog-actions">
+                  <button className="secondary-button" onClick={() => setDialog(null)}>
+                    Stay signed in
+                  </button>
+                  <button className="logout-button" onClick={() => setDialog(null)}>
+                    Log out
+                  </button>
+                </div>
+              </>
+            )}
+          </div>
+        </div>
+      )}
     </main>
   );
 }
