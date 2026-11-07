@@ -1,6 +1,6 @@
 import { useMemo, useState } from "react";
 
-type Page = "home" | "explore" | "create" | "notifications" | "messages" | "profile";
+type Page = "home" | "explore" | "create" | "notifications" | "messages" | "profile" | "settings";
 type IconName =
   | Page
   | "search"
@@ -182,7 +182,10 @@ function Sidebar({ page, onNavigate }: { page: Page; onNavigate: (page: Page) =>
         ))}
       </nav>
       <div className="sidebar-bottom">
-        <button className="nav-item">
+        <button
+          className={`nav-item ${page === "settings" ? "active" : ""}`}
+          onClick={() => onNavigate("settings")}
+        >
           <span className="nav-icon">
             <Icon name="settings" />
           </span>
@@ -208,6 +211,13 @@ function MobileHeader({ onNavigate }: { onNavigate: (page: Page) => void }) {
       <div>
         <button className="icon-button">
           <Icon name="search" />
+        </button>
+        <button
+          className="icon-button"
+          aria-label="Settings"
+          onClick={() => onNavigate("settings")}
+        >
+          <Icon name="settings" />
         </button>
         <button className="avatar-button" onClick={() => onNavigate("profile")}>
           <img src={avatars.maya} alt="Your profile" />
@@ -899,6 +909,370 @@ function Profile({ onCreate }: { onCreate: () => void }) {
   );
 }
 
+type SettingsSection = "account" | "privacy" | "notifications" | "appearance" | "security";
+
+const settingsSections: { id: SettingsSection; label: string; description: string }[] = [
+  { id: "account", label: "Account", description: "Profile and personal details" },
+  { id: "privacy", label: "Privacy", description: "Visibility and messaging" },
+  { id: "notifications", label: "Notifications", description: "Choose what reaches you" },
+  { id: "appearance", label: "Appearance", description: "Theme and reading comfort" },
+  { id: "security", label: "Security", description: "Password and active sessions" },
+];
+
+function Toggle({
+  enabled,
+  onChange,
+  label,
+}: {
+  enabled: boolean;
+  onChange: () => void;
+  label: string;
+}) {
+  return (
+    <button
+      className={`toggle ${enabled ? "enabled" : ""}`}
+      onClick={onChange}
+      role="switch"
+      aria-checked={enabled}
+      aria-label={label}
+    >
+      <span />
+    </button>
+  );
+}
+
+function Settings() {
+  const [section, setSection] = useState<SettingsSection>("account");
+  const [saved, setSaved] = useState(false);
+  const [preferences, setPreferences] = useState({
+    privateProfile: false,
+    activityStatus: true,
+    storyLikes: true,
+    comments: true,
+    follows: true,
+    messages: true,
+    weeklyDigest: false,
+    reducedMotion: false,
+  });
+  const setPreference = (key: keyof typeof preferences) =>
+    setPreferences((current) => ({ ...current, [key]: !current[key] }));
+
+  return (
+    <main className="settings-page">
+      <header className="page-header split settings-heading">
+        <div>
+          <span className="eyebrow">YOUR SPACE, YOUR RULES</span>
+          <h1>Settings</h1>
+          <p>Manage your Tellora experience and account preferences.</p>
+        </div>
+        <button
+          className="primary-button"
+          onClick={() => {
+            setSaved(true);
+            window.setTimeout(() => setSaved(false), 2200);
+          }}
+        >
+          <Icon name={saved ? "check" : "spark"} size={16} />
+          {saved ? "Changes saved" : "Save changes"}
+        </button>
+      </header>
+
+      <div className="settings-layout">
+        <aside className="settings-nav glass">
+          {settingsSections.map((item) => (
+            <button
+              key={item.id}
+              className={section === item.id ? "active" : ""}
+              onClick={() => setSection(item.id)}
+            >
+              <span className="settings-nav-icon">
+                <Icon
+                  name={
+                    item.id === "account"
+                      ? "profile"
+                      : item.id === "notifications"
+                        ? "notifications"
+                        : item.id === "appearance"
+                          ? "spark"
+                          : "settings"
+                  }
+                  size={18}
+                />
+              </span>
+              <span>
+                <strong>{item.label}</strong>
+                <small>{item.description}</small>
+              </span>
+              <Icon name="arrow" size={15} />
+            </button>
+          ))}
+        </aside>
+
+        <section className="settings-content glass">
+          {section === "account" && (
+            <>
+              <SettingsTitle
+                title="Account information"
+                description="Update the details people see across Tellora."
+              />
+              <div className="profile-photo-setting">
+                <img src={avatars.maya} alt="Maya Chen" />
+                <div>
+                  <strong>Profile photo</strong>
+                  <span>JPG or PNG. Maximum size 5 MB.</span>
+                </div>
+                <button className="secondary-button">Change photo</button>
+              </div>
+              <div className="settings-form">
+                <label>
+                  <span>Full name</span>
+                  <input defaultValue="Maya Chen" />
+                </label>
+                <label>
+                  <span>Username</span>
+                  <div className="prefix-input">
+                    <i>@</i>
+                    <input defaultValue="mayawrites" />
+                  </div>
+                </label>
+                <label className="full-field">
+                  <span>Email address</span>
+                  <input type="email" defaultValue="maya.chen@example.com" />
+                </label>
+                <label className="full-field">
+                  <span>Bio</span>
+                  <textarea defaultValue="Collecting small moments, family recipes, and the sentences I wish I'd said sooner." />
+                  <small>92 / 160 characters</small>
+                </label>
+              </div>
+            </>
+          )}
+
+          {section === "privacy" && (
+            <>
+              <SettingsTitle
+                title="Privacy and visibility"
+                description="Decide how people can find and connect with you."
+              />
+              <SettingRow
+                title="Private profile"
+                description="Only approved followers can see your stories."
+                control={
+                  <Toggle
+                    enabled={preferences.privateProfile}
+                    onChange={() => setPreference("privateProfile")}
+                    label="Private profile"
+                  />
+                }
+              />
+              <SettingRow
+                title="Show activity status"
+                description="Let people you message know when you're active."
+                control={
+                  <Toggle
+                    enabled={preferences.activityStatus}
+                    onChange={() => setPreference("activityStatus")}
+                    label="Show activity status"
+                  />
+                }
+              />
+              <SettingRow
+                title="Who can message you"
+                description="Control who can start a private conversation."
+                control={
+                  <select defaultValue="People I follow">
+                    <option>Everyone</option>
+                    <option>People I follow</option>
+                    <option>No one</option>
+                  </select>
+                }
+              />
+              <button className="blocked-button">
+                <span>
+                  <strong>Blocked accounts</strong>
+                  <small>Review the 3 accounts you've blocked</small>
+                </span>
+                <Icon name="arrow" size={17} />
+              </button>
+            </>
+          )}
+
+          {section === "notifications" && (
+            <>
+              <SettingsTitle
+                title="Notification preferences"
+                description="Choose the activity you want to hear about."
+              />
+              {[
+                ["storyLikes", "Story likes", "When someone appreciates one of your stories"],
+                ["comments", "Comments and replies", "When someone joins your conversation"],
+                ["follows", "New followers", "When someone starts following your stories"],
+                ["messages", "Direct messages", "When a new private message arrives"],
+                [
+                  "weeklyDigest",
+                  "Weekly story digest",
+                  "A thoughtful roundup delivered every Sunday",
+                ],
+              ].map(([key, title, description]) => (
+                <SettingRow
+                  key={key}
+                  title={title}
+                  description={description}
+                  control={
+                    <Toggle
+                      enabled={preferences[key as keyof typeof preferences]}
+                      onChange={() => setPreference(key as keyof typeof preferences)}
+                      label={title}
+                    />
+                  }
+                />
+              ))}
+            </>
+          )}
+
+          {section === "appearance" && (
+            <>
+              <SettingsTitle
+                title="Appearance"
+                description="Make Tellora feel comfortable and familiar."
+              />
+              <div className="theme-options">
+                <button className="theme-card active">
+                  <span className="theme-preview dark-preview">
+                    <i />
+                    <b />
+                    <b />
+                  </span>
+                  <strong>Tellora dark</strong>
+                  <small>Our signature focused experience</small>
+                  <em>
+                    <Icon name="check" size={12} />
+                  </em>
+                </button>
+                <button className="theme-card">
+                  <span className="theme-preview light-preview">
+                    <i />
+                    <b />
+                    <b />
+                  </span>
+                  <strong>Soft light</strong>
+                  <small>Bright and gentle for daytime</small>
+                </button>
+                <button className="theme-card">
+                  <span className="theme-preview system-preview">
+                    <i />
+                    <b />
+                    <b />
+                  </span>
+                  <strong>Use system</strong>
+                  <small>Match your device automatically</small>
+                </button>
+              </div>
+              <SettingRow
+                title="Reduce motion"
+                description="Minimize animation and depth effects across Tellora."
+                control={
+                  <Toggle
+                    enabled={preferences.reducedMotion}
+                    onChange={() => setPreference("reducedMotion")}
+                    label="Reduce motion"
+                  />
+                }
+              />
+              <SettingRow
+                title="Reading size"
+                description="Adjust the size of story text."
+                control={
+                  <select defaultValue="Comfortable">
+                    <option>Compact</option>
+                    <option>Comfortable</option>
+                    <option>Large</option>
+                  </select>
+                }
+              />
+            </>
+          )}
+
+          {section === "security" && (
+            <>
+              <SettingsTitle
+                title="Security"
+                description="Protect your stories and conversations."
+              />
+              <button className="security-action">
+                <span className="security-icon">
+                  <Icon name="settings" size={18} />
+                </span>
+                <span>
+                  <strong>Change password</strong>
+                  <small>Last changed 4 months ago</small>
+                </span>
+                <Icon name="arrow" size={17} />
+              </button>
+              <button className="security-action">
+                <span className="security-icon">
+                  <Icon name="check" size={18} />
+                </span>
+                <span>
+                  <strong>Two-step verification</strong>
+                  <small>Add an extra layer of protection</small>
+                </span>
+                <b>Set up</b>
+              </button>
+              <button className="security-action">
+                <span className="security-icon">
+                  <Icon name="profile" size={18} />
+                </span>
+                <span>
+                  <strong>Active sessions</strong>
+                  <small>2 devices currently signed in</small>
+                </span>
+                <Icon name="arrow" size={17} />
+              </button>
+              <div className="danger-zone">
+                <span>
+                  <strong>Delete your account</strong>
+                  <small>Permanently remove your stories, profile, and messages.</small>
+                </span>
+                <button>Delete account</button>
+              </div>
+            </>
+          )}
+        </section>
+      </div>
+    </main>
+  );
+}
+
+function SettingsTitle({ title, description }: { title: string; description: string }) {
+  return (
+    <div className="settings-title">
+      <h2>{title}</h2>
+      <p>{description}</p>
+    </div>
+  );
+}
+
+function SettingRow({
+  title,
+  description,
+  control,
+}: {
+  title: string;
+  description: string;
+  control: React.ReactNode;
+}) {
+  return (
+    <div className="setting-row">
+      <span>
+        <strong>{title}</strong>
+        <small>{description}</small>
+      </span>
+      {control}
+    </div>
+  );
+}
+
 export default function App() {
   const [page, setPage] = useState<Page>("home");
   const content = useMemo(() => {
@@ -907,6 +1281,7 @@ export default function App() {
     if (page === "create") return <CreateStory onDone={() => setPage("home")} />;
     if (page === "notifications") return <Notifications />;
     if (page === "messages") return <Messages />;
+    if (page === "settings") return <Settings />;
     return <Profile onCreate={() => setPage("create")} />;
   }, [page]);
   return (
