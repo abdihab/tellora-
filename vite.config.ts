@@ -34,14 +34,26 @@ export default defineConfig(({ mode }) => {
     server: {
       host: process.env.FIGMA_DEV_SERVER_HOST || "0.0.0.0",
       port: parseInt(process.env.PORT || "8443"),
-      strictPort: true,
+      strictPort: false,
+      proxy: {
+        "/api": {
+          target: process.env.VITE_API_URL || "http://localhost:8787",
+          changeOrigin: true,
+        },
+      },
       watch: {
-        ignored: ["**/.figma/**"],
+        ignored: ["**/.figma/**", "**/server/*.db*"],
       },
     },
     preview: {
       host: process.env.FIGMA_DEV_SERVER_HOST || "0.0.0.0",
       port: parseInt(process.env.PORT || "8443"),
+      proxy: {
+        "/api": {
+          target: process.env.VITE_API_URL || "http://localhost:8787",
+          changeOrigin: true,
+        },
+      },
     },
   };
 });

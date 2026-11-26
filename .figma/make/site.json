@@ -1,7 +1,8 @@
 {
+  "title": "Tellora – Every Person Has a Story. Every Story Matters.",
   "description": "A social storytelling platform for sharing personal experiences, discovering inspiring stories, connecting with others, and managing private conversations.",
   "robots": {
-    "index": false
+    "index": true
   },
   "accessibility": {
     "addBypassLinks": false,
